@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Acorn Trail</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <h1>ACORN TRAIL</h1>
+  <div id="wrap">
+    <canvas id="game" width="768" height="720" aria-label="Acorn Trail game"></canvas>
+  </div>
+  <div id="touch">
+    <div class="dir">
+      <button type="button" data-key="ArrowLeft" aria-label="left">◀</button>
+      <button type="button" data-key="ArrowRight" aria-label="right">▶</button>
+    </div>
+    <div class="right">
+      <button type="button" class="start" data-key="Enter" aria-label="start">START</button>
+      <button type="button" class="jump" data-key=" " aria-label="jump">JUMP</button>
+    </div>
+  </div>
+  <p class="hint">方向键 / WASD 移动 · 空格 / K / ↑ 跳跃 · Enter 开始</p>
+
+  <script src="js/constants.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

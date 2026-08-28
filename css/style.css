@@ -1,0 +1,93 @@
+:root {
+  --bg: #081018;
+  --panel: #102030;
+  --accent: #fcbc3c;
+  --text: #f4f0e8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 30%, #163050 0%, var(--bg) 70%);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  user-select: none;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 8px;
+}
+
+h1 {
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 0 #201810;
+}
+
+#wrap {
+  position: relative;
+  line-height: 0;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55), 0 0 0 4px #201810, 0 0 0 6px var(--accent);
+  background: #000;
+}
+
+#game {
+  display: block;
+  width: min(768px, 100vw - 16px);
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#touch {
+  display: none;
+  width: min(768px, 100vw - 16px);
+  margin-top: 12px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#touch button {
+  appearance: none;
+  border: 3px solid #3a2a18;
+  background: #d88830;
+  color: #201810;
+  font: 700 16px/1 monospace;
+  min-width: 72px;
+  min-height: 64px;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 #f8d080, 0 4px 0 #6a4010;
+  touch-action: none;
+}
+
+#touch button:active { transform: translateY(2px); box-shadow: inset 0 2px 0 #f8d080; }
+
+#touch .dir, #touch .right { display: flex; gap: 10px; }
+#touch .jump { min-width: 96px; background: #e04848; box-shadow: inset 0 2px 0 #f89898, 0 4px 0 #801818; }
+#touch .start { min-width: 88px; background: #3cb878; box-shadow: inset 0 2px 0 #98e8b8, 0 4px 0 #186030; }
+
+.hint {
+  margin-top: 10px;
+  font-size: 11px;
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  #touch { display: flex; }
+  .hint { display: none; }
+  #game { width: min(768px, 100vw - 8px); }
+  body { justify-content: flex-start; padding-top: 6px; }
+}
